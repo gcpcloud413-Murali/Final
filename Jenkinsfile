@@ -9,7 +9,7 @@ pipeline {
     environment {
         REGISTRY_URL = "docker.io"
         IMAGE_REPO = "dmuralidhar413/i27-helpdesk-ui"
-        Registry_Crendentials_ID = credentials('muralidhar')
+        REGISTRY_CREDENTIALS_ID = credentials('muralidhar')
     }
 
 
@@ -66,7 +66,7 @@ pipeline {
                 }
                 steps{
                     echo "****************** Pushing Docker Image ******************"
-                    sh " docker login -u ${env.Registry_Crendentials_ID_USR} -p ${env.Registry_Credentials_PSW} ${REGISTRY_URL}"
+                    sh " docker login -u ${env.REGISTRY_CREDENTIALS_ID_USR} -p ${env.REGISTRY_CREDENTIALS_ID_PSW} ${REGISTRY_URL}"
                     echo "Pushing Docker Image: ${env.IMAGE_NAME}:${env.GIT_COMMIT}"
                     sh "docker push ${env.IMAGE_NAME}:${env.GIT_COMMIT}"
                 
