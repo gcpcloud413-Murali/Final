@@ -65,10 +65,7 @@ pipeline {
                     }
                 }
                 steps{
-                    echo "****************** Pushing Docker Image ******************"
-                    sh " docker login -u ${env.REGISTRY_CREDENTIALS_ID_USR} -p ${env.REGISTRY_CREDENTIALS_ID_PSW} ${REGISTRY_URL}"
-                    echo "******************** Pushing Docker Image ******************"
-                    sh "docker push ${env.IMAGE_NAME}:${env.GIT_COMMIT}"
+                    sh '''printf '%s' "$REGISTRY_CREDENTIALS_ID_PSW" | docker login \-u "$REGISTRY_CREDENTIALS_ID_USR" \--password-stdin "$REGISTRY_URL"    '''
                 
                 }
         
