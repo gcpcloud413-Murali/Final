@@ -14,7 +14,7 @@ pipeline{
                     echo "Using Registry URL: ${REGISTRY_URL}"
                     echo "Using Image Repo: ${IMAGE_REPO}"
                     echo "Using Git commit hash: ${GIT_COMMIT}"
-                    echo "Full_Name": ${IMAGE_NAME}:${GIT_COMMIT} 
+                    echo "Full Image Name": ${IMAGE_NAME}:${GIT_COMMIT} 
                 }
                
             }
