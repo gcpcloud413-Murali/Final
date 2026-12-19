@@ -3,7 +3,7 @@ pipeline {
         label "k8s-slave"
     }
    parameters(){
-    booleanparameter(name: 'Build', defaultValue: true, description: 'Build the docker image')
+    booleanParam(name: 'Build', defaultValue: true, description: 'Build the docker image')
     choice(name: 'Environment', choices: ['Dev', 'QA', 'Staging', 'Production'], description: 'Select the environment to deploy')
    }
     environment {
