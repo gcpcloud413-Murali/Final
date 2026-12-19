@@ -52,7 +52,7 @@ pipeline {
             }
             steps{
                 sh """
-                    docker build -t ${REGISTRY_URL}/${IMAGE_REPO}:${GIT_COMMIT} --build-arg NEXT_PUBLIC_API_BASE_URL= {env.NEXT_PUBLIC_API_BASE_URL} .
+                    docker build -t ${REGISTRY_URL}/${IMAGE_REPO}:${GIT_COMMIT} --build-arg NEXT_PUBLIC_API_BASE_URL= $ {env.NEXT_PUBLIC_API_BASE_URL} .
                 """
                 }
             }
