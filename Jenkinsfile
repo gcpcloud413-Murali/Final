@@ -11,10 +11,10 @@ pipeline{
             steps{
                 Script{
                     env.IMAGE_NAME = env.REGISTRY_URL + "/" + env.IMAGE_REPO
-                    echo "Using Registry URL": ${REGISTRY_URL}
-                    echo "Using Image Repo": ${IMAGE_REPO}
-                    echo "Using Git commit hash": ${GIT_COMMIT}
-                    echo "Full Image Name": ${IMAGE_NAME}:${GIT_COMMIT}
+                    echo "Using Registry URL: ${REGISTRY_URL}"
+                    echo "Using Image Repo: ${IMAGE_REPO}"
+                    echo "Using Git commit hash: ${GIT_COMMIT}"
+                    echo "Full Image Name: ${IMAGE_NAME}:${GIT_COMMIT}"
                 }
                
             }
