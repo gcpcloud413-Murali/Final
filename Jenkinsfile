@@ -64,17 +64,23 @@ pipeline {
                         return params.Build
                     }
                 }
-            steps{
+            
+            steps {
                 echo "******** Logging into Docker Registry ********"
+
                 sh '''
-                    echo "$REGISTRY_CREDENTIALS_ID_PSW" | docker login \
+                    printf '%s' "$REGISTRY_CREDENTIALS_ID_PSW" | docker login \
                     -u "$REGISTRY_CREDENTIALS_ID_USR" \
                     --password-stdin "$REGISTRY_URL"
-                  '''
+                '''
+
                 echo "****** Pushing Docker Image to Registry ******"
+
                 sh '''
-                     docker push ${IMAGE_NAME}:${GIT_COMMIT}'''
-}
+                    docker push "${IMAGE_NAME}:${GIT_COMMIT}"
+                '''
+            }
+
         
         }
     }
