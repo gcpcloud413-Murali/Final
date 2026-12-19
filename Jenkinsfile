@@ -64,10 +64,13 @@ pipeline {
                         return params.Build
                     }
                 }
-                steps{
-                    sh '''printf '%s' "$REGISTRY_CREDENTIALS_ID_PSW" | docker login \-u "$REGISTRY_CREDENTIALS_ID_USR" \--password-stdin "$REGISTRY_URL"    '''
-                
-                }
+            steps{
+                sh '''
+                    echo "$REGISTRY_CREDENTIALS_ID_PSW" | docker login \
+                    -u "$REGISTRY_CREDENTIALS_ID_USR" \
+                    --password-stdin "$REGISTRY_URL"
+                  '''
+}
         
         }
     }
