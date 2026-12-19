@@ -5,6 +5,7 @@ pipeline {
    parameters(){
     booleanparameter(name: 'Build', defaultValue: true, description: 'Build the docker image')
     choice(name: 'Environment', choices: ['Dev', 'QA', 'Staging', 'Production'], description: 'Select the environment to deploy')
+   }
     environment {
         REGISTRY_URL = "docker.io"
         IMAGE_REPO = "dmuralidhar413/i27-helpdesk-ui"
