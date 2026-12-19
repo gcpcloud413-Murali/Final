@@ -21,7 +21,7 @@ pipeline {
             steps {
                 script {
 
-                    env.IMAGE_NAME = ${env.REGISTRY_URL} + "/" +${env.IMAGE_REPO}
+                    env.IMAGE_NAME = env.REGISTRY_URL + "/" + env.IMAGE_REPO
 
                     switch(params.Environment){
                         case 'Dev':
