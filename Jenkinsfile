@@ -1,27 +1,26 @@
-pipeline{
-    agent{
+pipeline {
+    agent {
         label "k8s-slave"
     }
-    environment{
+
+    environment {
         REGISTRY_URL = "docker.io"
         IMAGE_REPO = "dmuralidhar413/i27-helpdesk-ui"
     }
-    stages{
-        stage('Prepare tag'){
-            steps{
-                script{
-                    env.IMAGE_NAME = env.REGISTRY_URL + "/" + env.IMAGE_REPO
 
-                    echo "Using Registry URL: ${REGISTRY_URL}"
-                    echo "Using Image Repo: ${IMAGE_REPO}"
-                    echo "Using Git commit hash: ${GIT_COMMIT}"
-                    echo "Full Image Name: ${IMAGE_NAME}:${GIT_COMMIT}"
+    stages {
+        stage('Prepare tag') {
+            steps {
+                script {
+                    env.IMAGE_NAME = "${env.REGISTRY_URL}/${env.IMAGE_REPO}"
+
+                    echo "Using Registry URL: ${env.REGISTRY_URL}"
+                    echo "Using Image Repo: ${env.IMAGE_REPO}"
+                    echo "Using Git commit hash: ${env.GIT_COMMIT}"
+                    echo "Full Image Name: ${env.IMAGE_NAME}:${env.GIT_COMMIT}"
                 }
-               
             }
-         
         }
-        
     }
 }
 // stage('Build Docker Image'){
