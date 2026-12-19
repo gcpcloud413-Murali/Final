@@ -9,7 +9,9 @@ pipeline {
     environment {
         REGISTRY_URL = "docker.io"
         IMAGE_REPO = "dmuralidhar413/i27-helpdesk-ui"
+        Registry_Crendentials_ID = credentials('muralidhar')
     }
+
 
     stages {
         stage('Prepare tag') {
@@ -52,10 +54,24 @@ pipeline {
             }
             steps{
                 sh """
-                    docker build -t ${REGISTRY_URL}/${IMAGE_REPO}:${GIT_COMMIT} --build-arg NEXT_PUBLIC_API_BASE_URL=${env.NEXT_PUBLIC_API_BASE_URL} .
+                    docker build -t ${env.IMAGE_NAME}:${env.GIT_COMMIT} --build-arg NEXT_PUBLIC_API_BASE_URL=${env.NEXT_PUBLIC_API_BASE_URL} .
                 """
                 }
             }
+            stage('Push Docker Image'){
+                when{
+                    expression{
+                        return params.Build
+                    }
+                }
+                steps{
+                    echo "****************** Pushing Docker Image ******************"
+                    sh " docker login -u ${env.Registry_Crendentials_ID_USR} -p ${env.Registry_Credentials_PWD} ${REGISTRY_URL}"
+                    echo "Pushing Docker Image: ${env.IMAGE_NAME}:${env.GIT_COMMIT}"
+                    sh "docker push ${env.IMAGE_NAME}:${env.GIT_COMMIT}"
+                
+                }
+        
         }
     }
-
+}
