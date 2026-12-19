@@ -70,6 +70,8 @@ pipeline {
                     -u "$REGISTRY_CREDENTIALS_ID_USR" \
                     --password-stdin "$REGISTRY_URL"
                   '''
+                sh '''
+                     docker push ${IMAGE_NAME}:${GIT_COMMIT}'''
 }
         
         }
