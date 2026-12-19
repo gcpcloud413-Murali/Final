@@ -9,8 +9,9 @@ pipeline{
     stages{
         stage('Prepare tag'){
             steps{
-                Script{
+                script{
                     env.IMAGE_NAME = env.REGISTRY_URL + "/" + env.IMAGE_REPO
+
                     echo "Using Registry URL: ${REGISTRY_URL}"
                     echo "Using Image Repo: ${IMAGE_REPO}"
                     echo "Using Git commit hash: ${GIT_COMMIT}"
@@ -20,7 +21,10 @@ pipeline{
             }
          
         }
-        // stage('Build Docker Image'){
+        
+    }
+}
+// stage('Build Docker Image'){
         //     steps{
         //         sh """
         //             docker build -t ${REGISTRY_URL}/${IMAGE_REPO}:${GIT_COMMIT} --build-arg NEXT_PUBLIC_API_BASE_URL=http://34.55.179.47:8080 .
@@ -28,5 +32,3 @@ pipeline{
         //         }
         //     }
         // }
-    }
-}
