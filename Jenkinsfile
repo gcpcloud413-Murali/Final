@@ -12,12 +12,12 @@ pipeline {
         stage('Prepare tag') {
             steps {
                 script {
-                    env.IMAGE_NAME = "${env.REGISTRY_URL}/${env.IMAGE_REPO}"
 
+                    // env.IMAGE_NAME = "${env.REGISTRY_URL}/${env.IMAGE_REPO}"
                     echo "Using Registry URL: ${env.REGISTRY_URL}"
                     echo "Using Image Repo: ${env.IMAGE_REPO}"
                     echo "Using Git commit hash: ${env.GIT_COMMIT}"
-                    echo "Full Image Name: ${env.IMAGE_NAME}:${env.GIT_COMMIT}"
+                    echo "Full Image Name: ${env.REGISTRY_URL}/${env.IMAGE_REPO}:${env.GIT_COMMIT}"
                 }
             }
         }
