@@ -2,7 +2,7 @@ pipeline {
     agent {
         label "k8s-slave"
     }
-   parameters(){
+   parameters{
     booleanParam(name: 'Build', defaultValue: true, description: 'Build the docker image')
     choice(name: 'Environment', choices: ['Dev', 'QA', 'Staging', 'Production'], description: 'Select the environment to deploy')
     booleanParam(name: 'SKIP_SONAR', defaultValue: false, description: 'SKIP SONAR ANALAYSIS')
