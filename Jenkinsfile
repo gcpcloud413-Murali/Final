@@ -119,7 +119,7 @@ pipeline {
                 script{
                     sh"""
                     echo ******************GKE Authentication******************
-                    gcloud container clusters get-credentials ${DEV_CLUSTER_NAME} --region ${DEV_CLUSTER_ZONE} --project ${DEV_CLUSTER_PROJECT_ID}
+                    gcloud container clusters get-credentials ${env.DEV_CLUSTER_NAME} --region ${env.DEV_CLUSTER_ZONE} --project ${env.DEV_CLUSTER_PROJECT_ID}
                     echo ******************GKE Authentication Completed******************
                     kubectl get nodes
                     """
