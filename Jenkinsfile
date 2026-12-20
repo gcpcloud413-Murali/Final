@@ -18,7 +18,7 @@ pipeline {
         stage('Prepare tag') {
             when {
                 expression{
-                    return params.Build && !params.SKIP_SONAR
+                    return params.Build
                 }
             }
             steps {
