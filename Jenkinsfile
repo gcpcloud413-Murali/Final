@@ -54,7 +54,7 @@ pipeline {
                 }
             }
             steps{
-                echo " ******** Running Sonar Analysis ********"
+                echo " ******** Running SOnar Analysis ********"
             }
         }
         stage('Build Docker Image'){
