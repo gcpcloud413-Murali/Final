@@ -11,6 +11,11 @@ pipeline {
         REGISTRY_URL = "docker.io"
         IMAGE_REPO = "dmuralidhar413/i27-helpdesk-ui"
         REGISTRY_CREDENTIALS_ID = credentials('muralidhar')
+        DEV_CLUSTER_NAME = "np-cluster"
+        DEV_CLSUER_ZONE = "us-east4"
+        DEV_CLUSTER_PROJECT_ID = "project-5ccd9b4f-1ee5-4dd5-ad1"
+
+        // gcloud container clusters get-credentials np-cluster --region us-east4 --project project-5ccd9b4f-1ee5-4dd5-ad1
     }
 
 
@@ -103,6 +108,23 @@ pipeline {
             }
 
         
+        }
+        stage('GKE Auth'){
+            when{
+                expression{
+                    return params.choice == 'Dev'
+                }
+            }
+            steps{
+                script{
+                    sh"""
+                    echo ******************GKE Authentication******************
+                    gcloud container clusters get-credentials ${DEV_CLUSTER_NAME} --region ${DEV_CLUSTER_ZONE} --project ${DEV_CLUSTER_PROJECT_ID}
+                    echo ******************GKE Authentication Completed******************
+                    kubectl get nodes
+                    """
+                }
+            }
         }
     }
 }
