@@ -112,7 +112,7 @@ pipeline {
         stage('GKE Auth'){
             when{
                 expression{
-                    return params.choice == 'Dev'
+                    return params.Environment == 'Dev'
                 }
             }
             steps{
