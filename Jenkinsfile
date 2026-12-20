@@ -118,9 +118,9 @@ pipeline {
            
     steps {
         sh '''
-            gcloud container clusters get-credentials np-cluster \
-                --region us-east4 \
-                --project project-5ccd9b4f-1ee5-4dd5-ad1
+             echo "******** AUTH ********"
+
+            gcloud container clusters get-credentials np-cluster --region us-east4 --project project-5ccd9b4f-1ee5-4dd5-ad1
 
             echo "******** GKE Authentication Completed ********"
 
