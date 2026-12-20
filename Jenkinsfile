@@ -57,6 +57,16 @@ pipeline {
                 echo " ******** Running SOnar Analysis ********"
             }
         }
+        stage('Quality Gate'){
+            when{
+                expression{
+                    return params.Build && !params.SKIP_SONAR    
+                }
+            }
+            steps{
+                echo " ******** Checking Quality Gate ********"
+            }
+        }
         stage('Build Docker Image'){
             when{
                 expression{
