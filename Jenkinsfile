@@ -115,12 +115,7 @@ pipeline {
                     return params.Environment == 'Dev'
                 }
             }
-            stage('GKE Authentication') {
-            when {
-                expression {
-                    return params.Environment == 'Dev'
-        }
-    }
+           
     steps {
         sh '''
             echo "******** GKE Authentication ********"
@@ -136,6 +131,6 @@ pipeline {
     }
 }
     }
-    }
-}
+ }
+
                     // gcloud container clusters get-credentials ${DEV_CLUSTER_NAME} --region ${DEV_CLUSTER_REGION} --project ${DEV_CLUSTER_PROJECT_ID}
