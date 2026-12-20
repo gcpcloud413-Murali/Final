@@ -115,21 +115,27 @@ pipeline {
                     return params.Environment == 'Dev'
                 }
             }
-            steps{
-                script{
-                     sh '''
-                echo "******** GKE Authentication ********"
-
-                gcloud container clusters get-credentials "$DEV_CLUSTER_NAME" \
-                    --region "$DEV_CLUSTER_ZONE" \
-                    --project "$DEV_CLUSTER_PROJECT_ID"
-
-                echo "******** GKE Authentication Completed ********"
-
-                kubectl get nodes
-            '''
-                }
+            stage('GKE Authentication') {
+    when {
+        expression {
+            return params.Environment == 'Dev'
         }
+    }
+    steps {
+        sh '''
+            echo "******** GKE Authentication ********"
+
+            gcloud container clusters get-credentials "$DEV_CLUSTER_NAME" \
+                --region "$DEV_CLUSTER_ZONE" \
+                --project "$DEV_CLUSTER_PROJECT_ID"
+
+            echo "******** GKE Authentication Completed ********"
+
+            kubectl get nodes
+        '''
+    }
+}
+    }
     }
 }
                     // gcloud container clusters get-credentials ${DEV_CLUSTER_NAME} --region ${DEV_CLUSTER_ZONE} --project ${DEV_CLUSTER_PROJECT_ID}
