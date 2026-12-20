@@ -126,7 +126,7 @@ pipeline {
             echo "******** GKE Authentication ********"
 
             gcloud container clusters get-credentials "$DEV_CLUSTER_NAME" \
-                --region "$DEV_CLUSTER_ZONE" \
+                --zone "$DEV_CLUSTER_ZONE" \
                 --project "$DEV_CLUSTER_PROJECT_ID"
 
             echo "******** GKE Authentication Completed ********"
