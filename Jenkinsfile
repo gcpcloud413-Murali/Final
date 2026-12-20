@@ -116,8 +116,8 @@ pipeline {
                 }
             }
            
-    steps {
-        sh '''
+        steps {
+            sh '''
              echo "******** AUTH ********"
 
             gcloud container clusters get-credentials np-cluster --region us-east4 --project project-5ccd9b4f-1ee5-4dd5-ad1
@@ -125,7 +125,7 @@ pipeline {
             echo "******** GKE Authentication Completed ********"
 
             kubectl get nodes
-        '''
+            '''
     }
 }
     }
