@@ -12,7 +12,7 @@ pipeline {
         IMAGE_REPO = "dmuralidhar413/i27-helpdesk-ui"
         REGISTRY_CREDENTIALS_ID = credentials('muralidhar')
         DEV_CLUSTER_NAME = "np-cluster"
-        DEV_CLUSTER_ZONE = "us-east4"
+        DEV_CLUSTER_REGION = "us-east4"
         DEV_CLUSTER_PROJECT_ID = "project-5ccd9b4f-1ee5-4dd5-ad1"
 
         // gcloud container clusters get-credentials np-cluster --region us-east4 --project project-5ccd9b4f-1ee5-4dd5-ad1
@@ -116,9 +116,9 @@ pipeline {
                 }
             }
             stage('GKE Authentication') {
-    when {
-        expression {
-            return params.Environment == 'Dev'
+            when {
+                expression {
+                    return params.Environment == 'Dev'
         }
     }
     steps {
@@ -126,7 +126,7 @@ pipeline {
             echo "******** GKE Authentication ********"
 
             gcloud container clusters get-credentials "$DEV_CLUSTER_NAME" \
-                --zone "$DEV_CLUSTER_ZONE" \
+                --region "$DEV_CLUSTER_REGION" \
                 --project "$DEV_CLUSTER_PROJECT_ID"
 
             echo "******** GKE Authentication Completed ********"
@@ -138,4 +138,4 @@ pipeline {
     }
     }
 }
-                    // gcloud container clusters get-credentials ${DEV_CLUSTER_NAME} --region ${DEV_CLUSTER_ZONE} --project ${DEV_CLUSTER_PROJECT_ID}
+                    // gcloud container clusters get-credentials ${DEV_CLUSTER_NAME} --region ${DEV_CLUSTER_REGION} --project ${DEV_CLUSTER_PROJECT_ID}
