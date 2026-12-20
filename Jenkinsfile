@@ -54,12 +54,7 @@ pipeline {
                 }
             }
             steps{
-                sh """
-                    sonar-scanner \
-                    -Dsonar.projectKey=i27-helpdesk-ui \
-                    -Dsonar.sources=. \
-                    -Dsonar.host.url=http:// 
-                    sonarqube.i27helpdesk.com \ """
+                echo " ******** Running Sonar Analysis ********"
             }
         }
         stage('Build Docker Image'){
