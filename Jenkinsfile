@@ -5,7 +5,7 @@ pipeline {
    parameters(){
     booleanParam(name: 'Build', defaultValue: true, description: 'Build the docker image')
     choice(name: 'Environment', choices: ['Dev', 'QA', 'Staging', 'Production'], description: 'Select the environment to deploy')
-    booleanparam(name: 'SKIP_SONAR', defaultValue: false, description: 'SKIP SONAR ANALAYSIS')
+    booleanParam(name: 'SKIP_SONAR', defaultValue: false, description: 'SKIP SONAR ANALAYSIS')
    }
     environment {
         REGISTRY_URL = "docker.io"
