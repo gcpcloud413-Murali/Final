@@ -74,7 +74,7 @@ pipeline {
                 """
                 }
         }
-        stage('Push Docker Image'){
+        stage('Push Docker Image.'){
                 when{
                     expression{
                         return params.Build
