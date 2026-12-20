@@ -5,6 +5,7 @@ pipeline {
    parameters(){
     booleanParam(name: 'Build', defaultValue: true, description: 'Build the docker image')
     choice(name: 'Environment', choices: ['Dev', 'QA', 'Staging', 'Production'], description: 'Select the environment to deploy')
+    booleanparam(name: 'SKIP_SONAR', defaultValue: false, description: 'SKIP SONAR ANALAYSIS')
    }
     environment {
         REGISTRY_URL = "docker.io"
@@ -17,7 +18,7 @@ pipeline {
         stage('Prepare tag') {
             when {
                 expression{
-                    return params.Build
+                    return params.Build && !params.SKIP_SONAR
                 }
             }
             steps {
@@ -46,6 +47,21 @@ pipeline {
                 }
             }
         }
+        stage('Sonar Analysis'){
+            when{
+                expression{
+                    return params.Build && !params.SKIP_SONAR
+                }
+            }
+            steps{
+                sh """
+                    sonar-scanner \
+                    -Dsonar.projectKey=i27-helpdesk-ui \
+                    -Dsonar.sources=. \
+                    -Dsonar.host.url=http:// 
+                    sonarqube.i27helpdesk.com \ """
+            }
+        }
         stage('Build Docker Image'){
             when{
                 expression{
@@ -57,8 +73,8 @@ pipeline {
                     docker build -t ${env.IMAGE_NAME}:${env.GIT_COMMIT} --build-arg NEXT_PUBLIC_API_BASE_URL=${env.NEXT_PUBLIC_API_BASE_URL} .
                 """
                 }
-            }
-            stage('Push Docker Image'){
+        }
+        stage('Push Docker Image'){
                 when{
                     expression{
                         return params.Build
