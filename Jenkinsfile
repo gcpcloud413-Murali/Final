@@ -139,7 +139,7 @@ pipeline {
                     env.Namespace = "i27helpdesk-dev"
                 sh '''
                 echo "******** Deploying to Dev ********"
-                kubectl get pods -n {Namespace}
+                kubectl get pods -n ${Namespace}
                 '''
                 }   
             }
