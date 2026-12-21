@@ -118,7 +118,7 @@ pipeline {
            
         steps {
             sh '''
-             echo "******** AUTH ********"
+             echo "******** AUTHs ********"
 
             gcloud container clusters get-credentials ${CLUSTER_DEV_NAME} --region ${CLUSTER_DEV_REGION} --project ${CLUSTER_DEV_ID}
 
