@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
         - name: i27-helpdesk-ui
-          image: ${IMAGE_NAME}:${GIT_COMMIT}
+          image: ${IMAGE_NAME}:${IMAGE_TAG}
           ports:
             - containerPort: 3000
 
