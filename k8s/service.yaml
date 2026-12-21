@@ -11,4 +11,3 @@ spec:
       prot: 80
       targetPort: 3000
   type: NodePort
-  

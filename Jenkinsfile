@@ -136,7 +136,7 @@ pipeline {
             }
             steps{
                 script{
-                    env.NAMESPACE = "i27helpdesk-dev"
+                    env.NAMESPACE = "i27helpdesk-ui-dev"
                 sh '''
                 echo "******** Deploying to Dev ********"
                 kubectl get pods -n ${NAMESPACE}
