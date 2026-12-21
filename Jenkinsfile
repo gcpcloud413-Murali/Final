@@ -11,9 +11,6 @@ pipeline {
         REGISTRY_URL = "docker.io"
         IMAGE_REPO = "dmuralidhar413/i27-helpdesk-ui"
         REGISTRY_CREDENTIALS_ID = credentials('muralidhar')
-        // DEV_CLUSTER_NAME = "np-cluster"
-        // DEV_CLUSTER_ZONE = "us-east4-a"
-        // DEV_CLUSTER_PROJECT_ID = "project-5ccd9b4f-1ee5-4dd5-ad1"
         CLUSTER_DEV_NAME = "np-cluster"
         CLUSTER_DEV_REGION = "us-east4"
         CLUSTER_DEV_ID = "project-5ccd9b4f-1ee5-4dd5-ad1"
@@ -131,6 +128,22 @@ pipeline {
             '''
     }
 }
+        stage('Deploy to Dev'){
+            when{
+                expression{
+                    return params.Build && params.Environment == 'Dev'
+                }
+            }
+            steps{
+                script{
+                    env.Namespace = "i27helpdesk-dev"
+                sh '''
+                echo "******** Deploying to Dev ********"
+                kubectl get pods -n {Namespace}
+                '''
+                }   
+            }
+        }
     }
  }
 
