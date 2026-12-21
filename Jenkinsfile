@@ -140,6 +140,10 @@ pipeline {
                 sh '''
                 echo "******** Deploying to Dev ********"
                 kubectl get pods -n ${NAMESPACE}
+                sed -i "s|\\${NAMESPACE}|${NAMESPACE}|g" k8s/*.yaml
+                sed -i "s|\\${IMAGE_NAME}|${IMAGE_NAME}|g" k8s/deploy.yaml
+                sed -i "s|\\${IMAGE_TAG}|${GIT_COMMIT}|g" k8s/deploy.yaml
+                kubectl apply -f k8s/
                 '''
                 }   
             }
