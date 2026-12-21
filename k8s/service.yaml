@@ -8,6 +8,6 @@ spec:
     app: i27-helpdesk-ui
   ports:
     - protocol: TCP
-      prot: 80
+      port: 80
       targetPort: 3000
   type: NodePort
