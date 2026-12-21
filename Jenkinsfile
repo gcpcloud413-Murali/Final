@@ -14,6 +14,9 @@ pipeline {
         // DEV_CLUSTER_NAME = "np-cluster"
         // DEV_CLUSTER_ZONE = "us-east4-a"
         // DEV_CLUSTER_PROJECT_ID = "project-5ccd9b4f-1ee5-4dd5-ad1"
+        CLUSTER_DEV_NAME = "np-cluster"
+        CLUSTER_DEV_REGION = "us-east4"
+        CLUSTER_DEV_ID = "project-5ccd9b4f-1ee5-4dd5-ad1"
 
         // gcloud container clusters get-credentials np-cluster --region us-east4 --project project-5ccd9b4f-1ee5-4dd5-ad1
     }
@@ -120,7 +123,7 @@ pipeline {
             sh '''
              echo "******** AUTH ********"
 
-            gcloud container clusters get-credentials np-cluster --region us-east4 --project project-5ccd9b4f-1ee5-4dd5-ad1
+            gcloud container clusters get-credentials ${CLUSTER_DEV_NAME} --region ${CLUSTER_DEV_REGION} --project ${CLUSTER_DEV_ID}
 
             echo "******** GKE Authentication Completed ********"
 
