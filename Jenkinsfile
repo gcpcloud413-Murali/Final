@@ -1,19 +1,59 @@
+def DeploytoEnv(String namespace, String label){
+    env.NAMESPACE = namespace
+    sh """
+                echo "******** Deploying to ${label} ********"
+                kubectl get pods -n ${NAMESPACE}
+                sed -i "s|\\${NAMESPACE}|${NAMESPACE}|g" k8s/*.yaml
+                sed -i "s|\\${IMAGE_NAME}|${IMAGE_NAME}|g" k8s/deploy.yaml
+                sed -i "s|\\${IMAGE_TAG}|${GIT_COMMIT}|g" k8s/deploy.yaml
+                kubectl apply -f k8s/
+                echo "Deployment to ${label} completed successfully"
+                """
+}
+def GKEAuth(String ClusterName, String Zone, String ProjectId){
+
+    sh """
+             echo "******** AUTHs ********"
+
+            gcloud container clusters get-credentials ${ClusterName} --region ${Zone} --project ${ProjectId}
+
+            echo "******** GKE Authentication Completed ********"
+
+            kubectl get nodes
+
+     """
+}
+
 pipeline {
     agent {
         label "k8s-slave"
     }
    parameters{
     booleanParam(name: 'Build', defaultValue: true, description: 'Build the docker image')
-    choice(name: 'Environment', choices: ['Dev', 'QA', 'Staging', 'Production'], description: 'Select the environment to deploy')
+    choice(name: 'Environment', choices: ['n/a', 'Dev', 'QA', 'Staging', 'Production'], description: 'Select the environment to deploy')
     booleanParam(name: 'SKIP_SONAR', defaultValue: false, description: 'SKIP SONAR ANALAYSIS')
    }
     environment {
         REGISTRY_URL = "docker.io"
         IMAGE_REPO = "dmuralidhar413/i27-helpdesk-ui"
         REGISTRY_CREDENTIALS_ID = credentials('muralidhar')
+
+
         CLUSTER_DEV_NAME = "np-cluster"
         CLUSTER_DEV_REGION = "us-east4"
         CLUSTER_DEV_ID = "project-5ccd9b4f-1ee5-4dd5-ad1"
+
+        CLUSTER_QA_NAME = "np-cluster"
+        CLUSTER_QA_REGION = "us-east4"
+        CLUSTER_QA_ID = "project-5ccd9b4f-1ee5-4dd5-ad1"
+
+        CLUSTER_STAGE_NAME = "np-cluster"
+        CLUSTER_STAGE_REGION = "us-east4"
+        CLUSTER_STAGE_ID = "project-5ccd9b4f-1ee5-4dd5-ad1"
+
+        CLUSTER_PROD_NAME = "np-cluster"
+        CLUSTER_PROD_REGION = "us-east4"
+        CLUSTER_PROD_ID = "project-5ccd9b4f-1ee5-4dd5-ad1"
 
         // gcloud container clusters get-credentials np-cluster --region us-east4 --project project-5ccd9b4f-1ee5-4dd5-ad1
     }
@@ -36,13 +76,14 @@ pipeline {
                             env.NEXT_PUBLIC_API_BASE_URL = 'http://34.55.179.47:8080'
                             break
                         case 'QA':
-                            env.NEXT_PUBLIC_API_BASE_URL = 'http://qa.gateway.i27helpdesk.com'
+                            env.NEXT_PUBLIC_API_BASE_URL = 'http://34.55.179.47:8080'
                             break
                         case 'Staging':
-                            env.NEXT_PUBLIC_API_BASE_URL = 'http://staging.gateway.i27helpdesk.com'
+                            env.NEXT_PUBLIC_API_BASE_URL = 'http://34.55.179.47:8080'
                             break
                         case 'Production':
-                            env.NEXT_PUBLIC_API_BASE_URL = 'http://gateway.i27helpdesk.com'
+                            env.NEXT_PUBLIC_API_BASE_URL = 'http://34.55.179.47:8080'
+                            // http://gateway.i27helpdesk.com
                             break
                     }
                     echo "Using Registry URL: ${env.REGISTRY_URL}"
@@ -94,40 +135,34 @@ pipeline {
             steps {
                 echo "******** Logging into Docker Registry ********"
 
-                sh '''
+                sh """
                     printf '%s' "$REGISTRY_CREDENTIALS_ID_PSW" | docker login \
                     -u "$REGISTRY_CREDENTIALS_ID_USR" \
                     --password-stdin "$REGISTRY_URL"
-                '''
+                """
 
                 echo "****** Pushing Docker Image to Registry ******"
 
-                sh '''
+                sh """
                     docker push "${IMAGE_NAME}:${GIT_COMMIT}"
-                '''
+                """
             }
 
         
         }
-        stage('GKE Auth'){
-            when{
-                expression{
-                    return params.Environment == 'Dev'
-                }
-            }
-           
-        steps {
-            sh '''
-             echo "******** AUTHs ********"
+//         stage('GKE Auth'){
+//         steps {
+//             sh """
+//              echo "******** AUTHs ********"
 
-            gcloud container clusters get-credentials ${CLUSTER_DEV_NAME} --region ${CLUSTER_DEV_REGION} --project ${CLUSTER_DEV_ID}
+//             gcloud container clusters get-credentials ${CLUSTER_DEV_NAME} --region ${CLUSTER_DEV_REGION} --project ${CLUSTER_DEV_ID}
 
-            echo "******** GKE Authentication Completed ********"
+//             echo "******** GKE Authentication Completed ********"
 
-            kubectl get nodes
-            '''
-    }
-}
+//             kubectl get nodes
+//             """
+//     }
+// }
         stage('Deploy to Dev'){
             when{
                 expression{
@@ -136,19 +171,52 @@ pipeline {
             }
             steps{
                 script{
-                    env.NAMESPACE = "i27helpdesk-ui-dev"
-                sh '''
-                echo "******** Deploying to Dev ********"
-                kubectl get pods -n ${NAMESPACE}
-                sed -i "s|\\${NAMESPACE}|${NAMESPACE}|g" k8s/*.yaml
-                sed -i "s|\\${IMAGE_NAME}|${IMAGE_NAME}|g" k8s/deploy.yaml
-                sed -i "s|\\${IMAGE_TAG}|${GIT_COMMIT}|g" k8s/deploy.yaml
-                kubectl apply -f k8s/
-                '''
+                GKEAuth(env.CLUSTER_DEV_NAME, env.CLUSTER_DEV_REGION, env.CLUSTER_DEV_ID)
+                DeploytoEnv('i27helpdesk-ui-dev', 'Dev')
+
+                }   
+            }
+        }
+        stage('Deploy to QA'){
+            when{
+                expression{
+                    return params.Build && params.Environment == 'QA'
+                }
+            }
+            steps{
+                script{
+                GKEAuth(env.CLUSTER_QA_NAME, env.CLUSTER_QA_REGION, env.CLUSTER_QA_ID)
+                DeploytoEnv('i27helpdesk-ui-qa', 'QA')
+                }   
+            }
+        }
+        stage('Deploy to Staging'){
+            when{
+                expression{
+                    return params.Build && params.Environment == 'Staging'
+                }
+            }
+            steps{
+                script{
+                GKEAuth(env.CLUSTER_STAGE_NAME, env.CLUSTER_STAGE_REGION, env.CLUSTER_STAGE_ID)
+                DeploytoEnv('i27helpdesk-ui-stage', 'Staging')
+                }   
+            }
+        }
+        stage('Deploy to Production'){
+            when{
+                expression{
+                    return params.Build && params.Environment == 'Production'
+                }
+            }
+            steps{
+                script{
+                GKEAuth(env.CLUSTER_PROD_NAME, env.CLUSTER_PROD_REGION, env.CLUSTER_PROD_ID)
+                DeploytoEnv('i27helpdesk-ui-prod', 'Production')
                 }   
             }
         }
     }
  }
 
-                    // gcloud container clusters get-credentials ${DEV_CLUSTER_NAME} --region ${DEV_CLUSTER_REGION} --project ${DEV_CLUSTER_PROJECT_ID}
+// gcloud container clusters get-credentials ${DEV_CLUSTER_NAME} --region ${DEV_CLUSTER_REGION} --project ${DEV_CLUSTER_PROJECT_ID}
