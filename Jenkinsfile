@@ -1,8 +1,9 @@
 def DeploytoEnv(String namespace, String label){
+    env.NAMESPACE = namespace
     sh """
                 echo "******** Deploying to ${label} ********"
-                kubectl get pods -n ${namespace}
-                sed -i "s|\\\${namespace}|${namespace}|g" k8s/*.yaml
+                kubectl get pods -n ${NAMESPACE}
+                sed -i "s|\\\${NAMESPACE}|${NAMESPACE}|g" k8s/*.yaml
                 sed -i "s|\\\${IMAGE_NAME}|${IMAGE_NAME}|g" k8s/deploy.yaml
                 sed -i "s|\\\${IMAGE_TAG}|${GIT_COMMIT}|g" k8s/deploy.yaml
                 kubectl apply -f k8s/
@@ -170,7 +171,7 @@ pipeline {
             }
             steps{
                 script{
-                    
+
                 GKEAuth(env.CLUSTER_DEV_NAME, env.CLUSTER_DEV_REGION, env.CLUSTER_DEV_ID)
                 DeploytoEnv('i27helpdesk-ui-dev', 'Dev')
 
