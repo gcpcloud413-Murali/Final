@@ -170,6 +170,7 @@ pipeline {
             }
             steps{
                 script{
+                    
                 GKEAuth(env.CLUSTER_DEV_NAME, env.CLUSTER_DEV_REGION, env.CLUSTER_DEV_ID)
                 DeploytoEnv('i27helpdesk-ui-dev', 'Dev')
 

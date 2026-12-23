@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: i27-helpdesk-ui
-  namespace: ${NAMESPACE}
+  namespace: ${namespace}
 
 spec:
   replicas: 1
